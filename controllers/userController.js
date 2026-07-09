@@ -1,5 +1,7 @@
 const User = require("../models/usersModel.js")
 const mongoose = require("mongoose")
+const {v4:uuidv4} = require("uuid")
+const {getUser,setUser} = require("../service/auth.js")
 async function handleCreateUserSignup (req,res) {
 const {name,email,password} = req.body
 await User.create({
@@ -20,8 +22,10 @@ if(!finduser){
 error : "something is wrong"
     })
 }
-
-   return  res.redirect("home.ejs")
+ const sessionid = uuidv4()
+setUser(sessionid,finduser )
+res.cookie("uid",sessionid)
+   return  res.redirect("/")
 }
 
 module.exports = {

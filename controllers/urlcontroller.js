@@ -17,7 +17,8 @@ const shortId = nanoid()
 await urlShortner.create({
     shortId : shortId,
     redirected : body.url,
-    visitedHistory : []
+    visitedHistory : [],
+    createdBy:req.user_id,
 })
 return res.render("home.ejs",{id : shortId})
 

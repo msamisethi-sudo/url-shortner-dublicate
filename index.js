@@ -5,14 +5,18 @@ const {handleconnection} = require("./connection.js")
 const  mongoose  = require("mongoose")
 const router = require("./routes/urlroute.js")
 const path = require('path')
+const cookie  = require("cookie-parser")
+const {RestrictTologinONly} = require("./middleware/authmiddleware.js")
 // 
 const urlShortner = require("./models/urlmodel.js")
 const staticRouter = require("./routes/staticRouter.js")
 const userRouter = require("./routes/userRouter.js")
+const cookieParser = require("cookie-parser")
 
 app.use(express.json())
 app.use(express.urlencoded({extended:false}))
-app.use("/url" ,router)
+app.use(cookieParser())
+
 
 app.set('view engine', "ejs")
 app.set('views',path.resolve("./views"))
@@ -20,7 +24,7 @@ app.set('views',path.resolve("./views"))
 
 // ui for ejs
 
-
+app.use("/url" ,RestrictTologinONly,router)
 app.use("/user",userRouter)
 app.use("/",staticRouter)
 // app.get("/:shortId",async (req,res)=>{
